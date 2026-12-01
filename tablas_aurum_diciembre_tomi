@@ -1,0 +1,39 @@
+1 join, 5 select, 2 insert
+
+join =
+SELECT p.id, p.nombre AS producto, p.precio_mayorista, p.stock, c.nombre AS categoria 
+FROM productos p 
+INNER JOIN categorias c ON p.categoria_id = c.id;
+
+insert 1=
+INSERT INTO productos (nombre, slug, categoria_id, talle, color, descripcion, seccion, precio_mayorista, cantidad_minima, stock, imagen_url, activo) 
+VALUES ('Remera Básica Algodón', 'remera-basica-algodon', 2, 'L', 'Negro', 'Remera de algodón peinado premium', 'Invierno', 8500.00, 6, 50, 'img/remera-negra.jpg', 1);
+
+insert 2=
+INSERT INTO productos (nombre, slug, categoria_id, talle, color, descripcion, seccion, precio_mayorista, cantidad_minima, stock, imagen_url, activo) 
+VALUES ('Pantalón Cargo Gabardina', 'pantalon-cargo-gabardina', 3, '42', 'Beige', 'Pantalón corte recto con bolsillos laterales', 'Urbano', 18900.00, 3, 25, 'img/cargo-beige.jpg', 1);
+
+select 1=
+SELECT id, nombre, talle, color, precio_mayorista, stock, activo
+FROM productos 
+WHERE activo = 0
+ORDER BY precio_mayorista ASC;
+
+select 2=
+SELECT nombre, talle, color, stock, cantidad_minima 
+FROM productos 
+WHERE stock <= 10;
+
+select 3=
+SELECT nombre, slug, color, precio_mayorista, talle, activo FROM productos WHERE talle = 'M' AND activo = 1; 
+
+select 4=
+SELECT id, nombre, seccion, precio_mayorista, stock 
+FROM productos 
+WHERE precio_mayorista < 30000;
+
+select 5=
+SELECT id, nombre, talle, color, precio_mayorista, stock, seccion
+FROM productos 
+WHERE seccion = 'new-season';
+
